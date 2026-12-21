@@ -92,6 +92,15 @@ actions:
               entity_id: media_player.living_room
 ```
 
+### Or as a blueprint
+
+[![Open your Home Assistant instance and show the blueprint import dialog with this blueprint pre-filled.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Frhd944dot1%2Ftecho5-mediakeys%2Fblob%2Fmain%2Fblueprints%2Fmedia_keys.yaml)
+
+[`blueprints/media_keys.yaml`](blueprints/media_keys.yaml) asks for the action button and one action
+for each of single, double and triple press and hold; a press left empty does nothing. For
+play/pause: add an action, **By type**, **Media**, **Play/pause**, then choose the player as its target.
+Next and previous track the same way. The wait after a press is under **Settings**.
+
 ## Building
 
 `./build.sh` builds `bin/techo5-mediakeys-arm` and `-arm64` with `addon.json` and `SHA256SUMS`, as a

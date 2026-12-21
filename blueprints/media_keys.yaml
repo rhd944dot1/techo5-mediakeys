@@ -1,0 +1,115 @@
+blueprint:
+  name: TECHO5 action button
+  description: >-
+    Gives single, double and triple press and hold of a TECHO5 device's action button actions of your
+    own, for example play/pause, next and previous track on a media player. A press left empty does
+    nothing. Needs the Media keys add-on with each press you use here set to "Do nothing".
+    For play/pause: add an action, By type, Media, Play/pause, then choose the player as its target
+    (next and previous track the same way).
+  domain: automation
+  author: rhd944dot1
+  source_url: https://github.com/rhd944dot1/techo5-mediakeys/blob/main/blueprints/media_keys.yaml
+  homeassistant:
+    min_version: "2026.7.0"
+  input:
+    button:
+      name: Action button
+      description: The device's action button event entity.
+      selector:
+        entity:
+          domain: event
+          integration: esphome
+    settings:
+      name: Settings
+      icon: mdi:cog
+      collapsed: true
+      input:
+        wait:
+          name: Wait after a press
+          description: >-
+            Every tap is reported as a single press first, a double or triple press follows. This
+            long a single and a double press wait for a longer one before they act.
+          default: 500
+          selector:
+            number:
+              min: 0
+              max: 1500
+              step: 50
+              unit_of_measurement: ms
+              mode: slider
+    single_actions:
+      name: Single press
+      default: []
+      selector:
+        action: {}
+    double_actions:
+      name: Double press
+      default: []
+      selector:
+        action: {}
+    triple_actions:
+      name: Triple press
+      default: []
+      selector:
+        action: {}
+    hold_actions:
+      name: Hold
+      default: []
+      selector:
+        action: {}
+
+# In restart mode every press starts a new run, so a tap cancels a single or double press still
+# waiting for a longer one.
+mode: restart
+max_exceeded: silent
+
+triggers:
+  - trigger: event.received
+    target:
+      entity_id: !input button
+    options:
+      event_type: [press]
+    id: single
+  - trigger: event.received
+    target:
+      entity_id: !input button
+    options:
+      event_type: [double_press]
+    id: double
+  - trigger: event.received
+    target:
+      entity_id: !input button
+    options:
+      event_type: [triple_press]
+    id: triple
+  - trigger: event.received
+    target:
+      entity_id: !input button
+    options:
+      event_type: [hold]
+    id: hold
+
+actions:
+  - if:
+      - condition: trigger
+        id: [single, double]
+    then:
+      - delay:
+          milliseconds: !input wait
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: single
+        sequence: !input single_actions
+      - conditions:
+          - condition: trigger
+            id: double
+        sequence: !input double_actions
+      - conditions:
+          - condition: trigger
+            id: triple
+        sequence: !input triple_actions
+      - conditions:
+          - condition: trigger
+            id: hold
+        sequence: !input hold_actions
