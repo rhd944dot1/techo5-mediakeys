@@ -1,4 +1,10 @@
-github.com/rhd944dot1/techo5/echod v0.0.0-20261221203826-29005ce0559e h1:Glf2xN3mHB/Yq2A6kfsNc2ce70LB/iX8T/hsUiTLg+Q=
-github.com/rhd944dot1/techo5/echod v0.0.0-20261221203826-29005ce0559e/go.mod h1:7ur8RvpLoMNKyjLboe1Si8UHLnGJhMWyRLt4Doyh2Pw=
+github.com/klauspost/compress v1.17.11 h1:In6xLpyWOi1+C7tXUUWv2ot1QvBjxevKAaI6IXrJmUc=
+github.com/klauspost/compress v1.17.11/go.mod h1:pMDklpSncoRMuLFrf1W9Ss9KT+0rH90U12bZKk7uwG0=
+github.com/rhd944dot1/techo5/echod v0.0.0-20261221221820-8d031b144b2b h1:EAlpRNaZe1IGoEtOFA7qkJH4xpivJZnm/MTcTahVpHA=
+github.com/rhd944dot1/techo5/echod v0.0.0-20261221221820-8d031b144b2b/go.mod h1:7ur8RvpLoMNKyjLboe1Si8UHLnGJhMWyRLt4Doyh2Pw=
+golang.org/x/image v0.46.0 h1:b1+oYj0Jbp6K5MDT4i4/eZpYlk3V8SJhhDKh6LBHAyQ=
+golang.org/x/image v0.46.0/go.mod h1:3B3W05VGVQyuXucLINLjXKrqISASfi4Xj+iCVkLMwew=
 golang.org/x/sys v0.48.0 h1:bbX/i/6MgT9BVLM9RT1thmxL04yeTAhbEz4SyadbXoo=
 golang.org/x/sys v0.48.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+golang.org/x/text v0.42.0 h1:JbOZXgfeCPU9gacVtYliJqOhD+zhrEqK4LfdpmlUZqI=
+golang.org/x/text v0.42.0/go.mod h1:ojzP1Z+2QtioaF8DTtO8K5q7JWVVYwZKenzujK0Zd0E=

@@ -1,12 +1,10 @@
 # Media keys for TECHO5
 
-> **Draft.** This add-on uses `buttons.claim` (catalog level `claim1`), which is not in a TECHO5 release
-> yet. It is proposed in [HuskerMinion/techo5#1064](https://github.com/HuskerMinion/techo5/issues/1064)
-> and lives on the [`buttons-claim`](https://github.com/rhd944dot1/techo5/tree/buttons-claim) branch
-> until it is merged. Until then it only runs on a device with a test build of that branch.
-
 Lets you take presses of a TECHO5 device's action button away from the device, so a Home Assistant
 automation can give them a job of their own: play/pause, next and previous track, or anything else.
+
+Needs a TECHO5 release with button claims (`claim1`) and a device with an action button: the Echo Dots
+(not the Echo Pop, which has none), the Echo Input and the Echo 2nd gen.
 
 ## What it does
 
@@ -36,36 +34,58 @@ Set **Double press** and **Triple press** together with **Single press**: each t
 is also reported as a single press first, so with Single press left at Device default the first tap
 would still start a voice request.
 
+The add-on opens no port, sends nothing over the network and keeps only the four choices
+(`choices.json`, a few bytes, written when one changes).
+
 ## Play/pause, next and previous with Home Assistant
 
 The device reports every tap as a `press` and then, a moment later, a `double_press` or
-`triple_press` too. An automation in `restart` mode waits half a second after each event, so a double
+`triple_press` too. An automation in `restart` mode waits half a second after a press, so a double
 press does not pause and resume first. Replace the two entity ids with your own.
 
 ```yaml
 alias: Echo action button media keys
 mode: restart
 triggers:
-  - trigger: state
-    entity_id: event.living_room_echo_action_button
-    not_from: unavailable
+  - trigger: event.received
+    target:
+      entity_id: event.living_room_echo_action_button
+    options:
+      event_type: [press]
+    id: single
+  - trigger: event.received
+    target:
+      entity_id: event.living_room_echo_action_button
+    options:
+      event_type: [double_press]
+    id: double
+  - trigger: event.received
+    target:
+      entity_id: event.living_room_echo_action_button
+    options:
+      event_type: [triple_press]
+    id: triple
 actions:
-  - variables:
-      press: "{{ trigger.to_state.attributes.event_type }}"
   - choose:
-      - conditions: "{{ press == 'press' }}"
+      - conditions:
+          - condition: trigger
+            id: single
         sequence:
           - delay: 0.5
           - action: media_player.media_play_pause
             target:
               entity_id: media_player.living_room
-      - conditions: "{{ press == 'double_press' }}"
+      - conditions:
+          - condition: trigger
+            id: double
         sequence:
           - delay: 0.5
           - action: media_player.media_next_track
             target:
               entity_id: media_player.living_room
-      - conditions: "{{ press == 'triple_press' }}"
+      - conditions:
+          - condition: trigger
+            id: triple
         sequence:
           - action: media_player.media_previous_track
             target:
@@ -74,15 +94,14 @@ actions:
 
 ## Building
 
-```
-GOOS=linux GOARCH=arm GOARM=7 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o techo5-mediakeys-arm .
-```
+`./build.sh` builds `bin/techo5-mediakeys-arm` and `-arm64` with `addon.json` and `SHA256SUMS`, as a
+release carries them. `go tool mkcatalog -manifest addon.json` checks the manifest the way a device
+does. A `vX.Y.Z` tag builds the same in GitHub Actions, attests the files and opens a draft release.
 
-`go.mod` builds against the `buttons-claim` branch until it is in a TECHO5 release. Try it without a
-device with TECHO5's `techo5-addon-fake`:
+Try it without a device with TECHO5's `techo5-addon-fake`:
 
 ```
-techo5-addon-fake -manifest addon.json -family dot ./techo5-mediakeys
+go build -o techo5-mediakeys . && techo5-addon-fake -manifest addon.json -family dot ./techo5-mediakeys
 ```
 
 then type `entity single_press "Do nothing"` and `button action press`.
