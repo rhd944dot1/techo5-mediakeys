@@ -1,0 +1,4 @@
+github.com/rhd944dot1/techo5/echod v0.0.0-20261221203826-29005ce0559e h1:Glf2xN3mHB/Yq2A6kfsNc2ce70LB/iX8T/hsUiTLg+Q=
+github.com/rhd944dot1/techo5/echod v0.0.0-20261221203826-29005ce0559e/go.mod h1:7ur8RvpLoMNKyjLboe1Si8UHLnGJhMWyRLt4Doyh2Pw=
+golang.org/x/sys v0.48.0 h1:bbX/i/6MgT9BVLM9RT1thmxL04yeTAhbEz4SyadbXoo=
+golang.org/x/sys v0.48.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=

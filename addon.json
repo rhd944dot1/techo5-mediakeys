@@ -1,0 +1,61 @@
+{
+  "id": "techo5-mediakeys",
+  "version": "0.4.0",
+  "command": [
+    "techo5-mediakeys"
+  ],
+  "ports": [],
+  "root": false,
+  "memory_mb": 16,
+  "api": 1,
+  "capabilities": [
+    "buttons.claim",
+    "entities"
+  ],
+  "entities": [
+    {
+      "domain": "select",
+      "id": "single_press",
+      "name": "Single press",
+      "icon": "mdi:gesture-tap",
+      "options": [
+        "Device default",
+        "Do nothing"
+      ],
+      "category": "config"
+    },
+    {
+      "domain": "select",
+      "id": "double_press",
+      "name": "Double press",
+      "icon": "mdi:gesture-double-tap",
+      "options": [
+        "Device default",
+        "Do nothing"
+      ],
+      "category": "config"
+    },
+    {
+      "domain": "select",
+      "id": "triple_press",
+      "name": "Triple press",
+      "icon": "mdi:gesture-tap",
+      "options": [
+        "Device default",
+        "Do nothing"
+      ],
+      "category": "config"
+    },
+    {
+      "domain": "select",
+      "id": "hold",
+      "name": "Hold",
+      "icon": "mdi:gesture-tap-hold",
+      "options": [
+        "Device default",
+        "Do nothing"
+      ],
+      "category": "config"
+    }
+  ]
+}
