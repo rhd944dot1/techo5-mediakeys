@@ -36,7 +36,8 @@ type gesture struct {
 }
 
 // gestures are the presses offered. The device keeps a hold while Home Assistant is not connected (it
-// is the way to the setup page then), and the long hold always stays the device's: Bluetooth pairing.
+// is the way to the setup page then). The long hold, Bluetooth pairing, goes wherever its hold went, so
+// it has no select of its own.
 var gestures = []gesture{
 	{entity: "single_press", press: addonapi.PressPress},
 	{entity: "double_press", press: addonapi.PressDouble},

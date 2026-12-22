@@ -23,7 +23,9 @@ The add-on adds four selects to the device's page in Home Assistant, under **Con
 - **Do nothing**: the device leaves that press alone. Home Assistant still gets it as the action button
   event, so an automation decides what it does.
 
-The long hold always stays with the device (Bluetooth pairing). A hold is left to the add-on only while
+Holding on past the hold (five seconds, Bluetooth pairing) goes with the hold: at Device default it
+pairs as ever, at Do nothing it does nothing, and pairing is started from Home Assistant or by voice. A
+hold is left to the add-on only while
 Home Assistant is connected: without it, the hold is the way to the setup page. With the hold taken,
 the setup page opens with its switch in Home Assistant. The device also keeps a press it is waiting
 for itself: a ringing call, alarm or timer, a running voice request, the setup page or Wi-Fi setup over
