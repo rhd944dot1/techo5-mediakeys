@@ -91,12 +91,17 @@ func (k *keys) choice(entity string) string {
 	return k.choices[entity]
 }
 
-// claims is what the choices claim: every gesture not left to the device.
+// claims is what the choices claim: every gesture not left to the device. A double or triple press starts
+// with a single one, and the device lets either be claimed only together with it: with Single press left
+// to the device they stay the device's too, whatever their selects say.
 func (k *keys) claims() []addonapi.ButtonGesture {
 	k.mu.Lock()
 	defer k.mu.Unlock()
 	var out []addonapi.ButtonGesture
 	for _, g := range gestures {
+		if (g.press == addonapi.PressDouble || g.press == addonapi.PressTriple) && k.choices["single_press"] == ChoiceDefault {
+			continue
+		}
 		if k.choices[g.entity] != ChoiceDefault {
 			out = append(out, addonapi.ButtonGesture{Button: addonapi.ButtonAction, Press: g.press})
 		}

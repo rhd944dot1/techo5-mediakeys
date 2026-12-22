@@ -26,13 +26,20 @@ The add-on adds four selects to the device's page in Home Assistant, under **Con
 The long hold always stays with the device (Bluetooth pairing). A hold is left to the add-on only while
 Home Assistant is connected: without it, the hold is the way to the setup page. With the hold taken,
 the setup page opens with its switch in Home Assistant. The device also keeps a press it is waiting
-for itself: a ringing call, alarm or timer, a running voice request, the setup page waiting to let
-someone in. The choices are kept on the device and claimed again after a restart. When the add-on
+for itself: a ringing call, alarm or timer, a running voice request, the setup page or Wi-Fi setup over
+Bluetooth waiting to let someone in, the wake light an alarm left on. The choices are kept on the device and claimed again after a restart. When the add-on
 stops, the button is the device's again.
 
-Set **Double press** and **Triple press** together with **Single press**: each tap of a double or triple
-is also reported as a single press first, so with Single press left at Device default the first tap
-would still start a voice request.
+**Double press** and **Triple press** take effect only while **Single press** is set to Do nothing too:
+each tap of a double or triple is also a single press first, which would start a voice request. With
+Single press at Device default the device keeps all three.
+
+> **Turn your automation off before you set a press back to Device default, stop the add-on or remove
+> it.** Home Assistant gets every press, whoever acts on it. The device then does its own thing and the
+> automation acts on top: the music pauses and plays on at once, for example.
+>
+> The same goes for the presses the device keeps for itself (above): one that stops a ringing alarm or
+> timer reaches the automation too, so with play/pause on the single press the music may start.
 
 The add-on opens no port, sends nothing over the network and keeps only the four choices
 (`choices.json`, a few bytes, written when one changes).

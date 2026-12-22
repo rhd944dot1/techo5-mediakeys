@@ -42,8 +42,14 @@ func TestClaimsFollowTheChoices(t *testing.T) {
 		}
 	}
 	k.set("single_press", ChoiceDefault)
-	if got := k.claims(); slices.Contains(got, press(addonapi.PressPress)) || len(got) != 3 {
-		t.Errorf("claims %v after the single press went back to the device", got)
+	// The double and triple press start with a single one, so they go back to the device with it; their
+	// choices stay for when it is taken again.
+	if got, want := k.claims(), []addonapi.ButtonGesture{press(addonapi.PressHold)}; !slices.Equal(got, want) {
+		t.Errorf("claims %v after the single press went back to the device, want %v", got, want)
+	}
+	k.set("single_press", ChoiceNothing)
+	if got := k.claims(); !slices.Equal(got, want) {
+		t.Errorf("claims %v with the single press taken again, want %v", got, want)
 	}
 }
 

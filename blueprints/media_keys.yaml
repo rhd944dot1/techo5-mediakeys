@@ -3,7 +3,16 @@ blueprint:
   description: >-
     Gives single, double and triple press and hold of a TECHO5 device's action button actions of your
     own, for example play/pause, next and previous track on a media player. A press left empty does
-    nothing. Needs the Media keys add-on with each press you use here set to "Do nothing".
+    nothing. Needs the Media keys add-on with each press you use here set to "Do nothing", and Single
+    press as well for a double or triple press.
+
+
+    **Important:** turn this automation off before you set a press back to "Device default", stop the
+    add-on or remove it. Home Assistant gets every press, so the device and this automation would both
+    act: the music pauses and plays on at once, for example. A press that stops a ringing alarm or timer
+    runs its action here too.
+
+
     For play/pause: add an action, By type, Media, Play/pause, then choose the player as its target
     (next and previous track the same way).
   domain: automation
