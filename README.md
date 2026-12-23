@@ -3,8 +3,15 @@
 Lets you take presses of a TECHO5 device's action button away from the device, so a Home Assistant
 automation can give them a job of their own: play/pause, next and previous track, or anything else.
 
-Needs a TECHO5 release with button claims (`claim1`) and a device with an action button: the Echo Dots
-(not the Echo Pop, which has none), the Echo Input and the Echo 2nd gen.
+Needs **TECHO5 Dot v1.0.114 or later** and a device with an action button: the Echo Dots (not the Echo
+Pop, which has none), the Echo Input and the Echo 2nd gen. Tested on an Echo Dot 5th gen.
+
+## Install
+
+1. Open the device's setup page, go to the **System** tab and install **Media keys** from the
+   **Add-ons** card.
+2. In Home Assistant, open the device's page and set the presses you want to use to **Do nothing**.
+3. Give those presses a job with [the automation or the blueprint below](#playpause-next-and-previous-with-home-assistant).
 
 ## What it does
 
@@ -114,7 +121,8 @@ Next and previous track the same way. The wait after a press is under **Settings
 
 `./build.sh` builds `bin/techo5-mediakeys-arm` and `-arm64` with `addon.json` and `SHA256SUMS`, as a
 release carries them. `go tool mkcatalog -manifest addon.json` checks the manifest the way a device
-does. A `vX.Y.Z` tag builds the same in GitHub Actions, attests the files and opens a draft release.
+does. A `vX.Y.Z` tag builds the same in GitHub Actions, attests the files and publishes the release with the
+notes in [`RELEASE_NOTES.md`](RELEASE_NOTES.md).
 
 Try it without a device with TECHO5's `techo5-addon-fake`:
 

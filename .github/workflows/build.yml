@@ -1,6 +1,6 @@
 # Tests every push and pull request. A vX.Y.Z tag also builds the two device binaries, attests them
-# (Sigstore, keyless: the files are tied to this workflow, this commit and the tag), and opens a draft
-# release with them, which is published by hand once its notes are written. Check a binary with:
+# (Sigstore, keyless: the files are tied to this workflow, this commit and the tag), and publishes
+# a release with them and the notes in RELEASE_NOTES.md. Check a binary with:
 #   gh attestation verify techo5-mediakeys-arm --repo rhd944dot1/techo5-mediakeys --source-ref refs/tags/<tag>
 name: build
 
@@ -65,10 +65,10 @@ jobs:
             bin/addon.json
             bin/SHA256SUMS
 
-      - name: Draft release
+      - name: Release
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" --draft --title "techo5-mediakeys $GITHUB_REF_NAME" \
-            --notes "Notes to come." bin/techo5-mediakeys-arm bin/techo5-mediakeys-arm64 bin/addon.json bin/SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "techo5-mediakeys $GITHUB_REF_NAME" \
+            --notes-file RELEASE_NOTES.md bin/techo5-mediakeys-arm bin/techo5-mediakeys-arm64 bin/addon.json bin/SHA256SUMS

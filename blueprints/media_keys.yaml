@@ -3,8 +3,8 @@ blueprint:
   description: >-
     Gives single, double and triple press and hold of a TECHO5 device's action button actions of your
     own, for example play/pause, next and previous track on a media player. A press left empty does
-    nothing. Needs the Media keys add-on with each press you use here set to "Do nothing", and Single
-    press as well for a double or triple press.
+    nothing. Needs TECHO5 Dot v1.0.114 or later and the Media keys add-on with each press you use here
+    set to "Do nothing", and Single press as well for a double or triple press.
 
 
     **Important:** turn this automation off before you set a press back to "Device default", stop the
